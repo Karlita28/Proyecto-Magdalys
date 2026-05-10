@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Karla Restaurant | Cocina con Alma</title>
+    <!-- Estilos y fuentes -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FFF9F0;
+            color: #2D2418;
+            overflow-x: hidden;
+        }
+
+        /* Ocupar todo el espacio del navegador -> altura mínima 100vh, ancho 100% */
+        html, body {
+            width: 100%;
+            min-height: 100vh;
+        }
+
+        /* Header y navegación estilo "ESFERA CONSTRUCCIONES" pero adaptado */
+        header {
+            background: #1E2A2F;
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: #F5C542;
+            letter-spacing: 1px;
+        }
+        .logo p {
+            font-size: 0.7rem;
+            color: #DDD;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: #F5E7D9;
+            font-weight: 600;
+            padding: 0.5rem 0;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        /* Efecto OVER en botones (hover) */
+        .nav-links li a:hover {
+            color: #F5C542;
+            transform: translateY(-2px);
+        }
+        .nav-links li a::after {
+            content: '';
+            position: absolute;
+            width: 0%;
+            height: 2px;
+            background: #F5C542;
+            bottom: 0;
+            left: 0;
+            transition: 0.3s;
+        }
+        .nav-links li a:hover::after {
+            width: 100%;
+        }
+
+        /* Secciones */
+        .section {
+            padding: 4rem 6%;
+            min-height: 100vh;
+            width: 100%;
+            display: none;
+            animation: fadeInUp 0.7s ease forwards;
+        }
+
+        .active-section {
+            display: block;
+        }
+
+        /* Banner publicitario (practica anterior) */
+        .banner-ad {
+            background: linear-gradient(135deg, #F5C542, #E2A526);
+            color: #1E2A2F;
+            text-align: center;
+            padding: 0.8rem;
+            font-weight: bold;
+            border-radius: 40px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            animation: pulseGlow 1.5s infinite alternate;
+        }
+        .banner-ad i {
+            margin: 0 8px;
+        }
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 0 0 rgba(245,197,66,0.4);}
+            100% { box-shadow: 0 0 0 10px rgba(245,197,66,0);}
+        }
+
+        /* SLIDE de 5 imágenes (carrusel automático desplazándose) */
+        .slideshow-container {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            overflow: hidden;
+            border-radius: 28px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            margin-bottom: 2rem;
+        }
+        .slide-track {
+            display: flex;
+            width: 500%; /* 5 imagenes */
+            height: 100%;
+            animation: slideAnimation 20s infinite ease-in-out;
+        }
+        .slide {
+            width: 20%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+        }
+        @keyframes slideAnimation {
+            0% { transform: translateX(0); }
+            20% { transform: translateX(0); }
+            25% { transform: translateX(-20%); }
+            45% { transform: translateX(-20%); }
+            50% { transform: translateX(-40%); }
+            70% { transform: translateX(-40%); }
+            75% { transform: translateX(-60%); }
+            95% { transform: translateX(-60%); }
+            100% { transform: translateX(0); } /* vuelve al inicio para ciclo continuo */
+        }
+        /* Ajuste para dar un respiro y mejor transición */
+        @keyframes slideAnimation {
+            0% { transform: translateX(0); }
+            16% { transform: translateX(0); }
+            20% { transform: translateX(-20%); }
+            36% { transform: translateX(-20%); }
+            40% { transform: translateX(-40%); }
+            56% { transform: translateX(-40%); }
+            60% { transform: translateX(-60%); }
+            76% { transform: translateX(-60%); }
+            80% { transform: translateX(-80%); }
+            96% { transform: translateX(-80%); }
+            100% { transform: translateX(0); }
+        }
+
+        /* Estilos para servicios, nosotros, proyectos, contacto */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .service-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        /* EFECTO IMAGEN SUSTITUCIÓN (hover cambia imagen) y al presionar texto informativo */
+        .img-swap {
+            width: 100%;
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+            transition: all 0.3s;
+        }
+        .card-text {
+            padding: 1.2rem;
+            text-align: center;
+            background: #fff;
+            transition: 0.2s;
+        }
+        .info-text {
+            display: none;
+            background: #FEF5E7;
+            padding: 0.8rem;
+            border-radius: 16px;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            color: #3E2A1F;
+        }
+        .service-card.active-info .info-text {
+            display: block;
+        }
+
+        /* Nosotros: texto animado + transición de 5 imágenes */
+        .about-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: center;
+        }
+        .about-text {
+            flex: 1;
+            animation: slideInLeft 1s ease-out;
+        }
+        .about-gallery {
+            flex: 1;
+            position: relative;
+            height: 320px;
+            overflow: hidden;
+            border-radius: 28px;
+        }
+        .about-gallery .about-slide {
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            position: absolute;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+        .about-gallery .about-active {
+            opacity: 1;
+        }
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Proyectos (EFECTO ALFA) */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .project-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            height: 260px;
+            background-size: cover;
+            background-position: center;
+            transition: all 0.4s;
+            opacity: 0.75; /* ALFA BASE */
+            cursor: pointer;
+        }
+        .project-item:hover {
+            opacity: 1; /* Alfa aumenta a 1 (efecto alfa en hover) */
+            transform: scale(1.02);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+        }
+        .project-caption {
+            position: absolute;
+            bottom: 0;
+            background: rgba(0,0,0,0.6);
+            color: white;
+            width: 100%;
+            padding: 10px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        /* Contacto mapa con dos tipos (Satélite y Relieve) */
+        .map-container {
+            position: relative;
+            width: 100%;
+            height: 450px;
+            border-radius: 28px;
+            overflow: hidden;
+            margin-top: 1.5rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            cursor: pointer;
+        }
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+        .map-buttons {
+            margin-top: 10px;
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+        .map-btn {
+            background: #1E2A2F;
+            color: #F5C542;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+        .map-btn:hover {
+            background: #F5C542;
+            color: #1E2A2F;
+        }
+
+        /* footer */
+        footer {
+            background: #1E2A2F;
+            color: #aaa;
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.8rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 800px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .nav-links {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .slideshow-container {
+                height: 300px;
+            }
+        }
+        button, .service-card, .project-item, .map-btn {
+            cursor: pointer;
+        }
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #A67B3D;
+            margin-bottom: 1rem;
+            border-left: 5px solid #F5C542;
+            padding-left: 20px;
+        }
+        .hero-tag {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: #5C4033;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="navbar">
+        <div class="logo">
+            <h1>KARLA RESTAURANT</h1>
+            <p>Cocina con tradición & sabor</p>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#" data-page="inicio">INICIO</a></li>
+            <li><a href="#" data-page="servicios">SERVICIOS</a></li>
+            <li><a href="#" data-page="nosotros">NOSOTROS</a></li>
+            <li><a href="#" data-page="proyectos">PROYECTOS</a></li>
+            <li><a href="#" data-page="contacto">CONTACTO</a></li>
+        </ul>
+    </div>
+</header>
+
+<main>
+    <!-- INICIO (SLIDE 5 imágenes) -->
+    <section id="inicio" class="section active-section">
+        <div class="banner-ad">
+            <i class="fas fa-utensils"></i> ¡GRAN APERTURA! 20% de descuento en tu primera visita <i class="fas fa-gift"></i> | Reserva ahora
+        </div>
+        <h2>Bienvenidos a Karla Restaurant</h2>
+        <div class="slideshow-container">
+            <div class="slide-track">
+                <div class="slide" style="background-image: url('https://www.byblos.com/wp-content/uploads/Restaurant-IL-Giardino_Hotel-Byblos_Saint-Tropez-%C2%A9Stephan-Julliard-7-1600x1000.jpg'); background-size: cover;"></div>
+                <div class="slide" style="background-image: url('https://assets.hrewards.com/assets/jpg.xlarge_SHR_Hamburg_restaurant_Stadthaus_8_0d111ed2f6.jpg?optimize'); background-size: cover;"></div>
+                <div class="slide" style="background-image: url('https://dynamic-media-cdn.tripadvisor.com/media/photo-o/27/9f/45/b8/restaurant.jpg?w=900&h=500&s=1'); background-size: cover;"></div>
+                <div class="slide" style="background-image: url('https://images.squarespace-cdn.com/content/v1/570a72d222482e7442eda206/6f3b5a32-cd75-4e09-abff-18a0257db569/annette-dining-room-hero.jpg'); background-size: cover;"></div>
+                <div class="slide" style="background-image: url('https://assets.hrewards.com/assets/jpg.xxlarge_SHR_Hamburg_restaurant_Stadthaus_18_8e14ca97d4.jpg?optimize'); background-size: cover;"></div>
+            </div>
+        </div>
+        <p class="hero-tag">Sabores únicos, ambiente inolvidable. Disfruta de la mejor cocina fusión.</p>
+        <!-- Texto adicional animado sutil -->
+        <div style="text-align: center; margin-top: 1rem;"><i class="fas fa-star" style="color:#F5C542;"></i> Eventos privados · Coctelería · Terraza</div>
+    </section>
+
+    <!-- SERVICIOS: efecto sustitución de imagen (hover) + al presionar mouse texto informativo -->
+    <section id="servicios" class="section">
+        <div class="banner-ad">
+            <i class="fas fa-concierge-bell"></i> Servicios premium para eventos y celebraciones
+        </div>
+        <h2>Nuestros Servicios</h2>
+        <div class="services-grid" id="servicesGrid">
+            <!-- card 1 -->
+            <div class="service-card" data-img-original="https://catering.grupoelescondite.com/wp-content/uploads/2023/03/tipos-eventos-catering.jpg" data-img-hover="https://www.nestleprofessional-latam.com/sites/default/files/styles/np_article_big/public/2024-01/catering-eventos-corporativos.jpgOC_.jpg?itok=dWEo3zBR">
+                <div class="img-swap" style="background-image: url('https://catering.grupoelescondite.com/wp-content/uploads/2023/03/tipos-eventos-catering.jpg');"></div>
+                <div class="card-text">
+                    <h3>Catering & Eventos</h3>
+                    <div class="info-text">Menús personalizados para bodas, empresas y celebraciones. Asesoría profesional.</div>
+                </div>
+            </div>
+            <!-- card 2 -->
+            <div class="service-card" data-img-original="https://d1zzxdyvtq79bu.cloudfront.net/uploads/images/landings/40/2d/chef-a-domicilio-de-take-a-chef-cocinando-en-republica-dominicana.jpg" data-img-hover="https://www.clarin.com/img/2018/09/28/ohG8XL-R2_1256x620__1.jpg">
+                <div class="img-swap" style="background-image: url('https://d1zzxdyvtq79bu.cloudfront.net/uploads/images/landings/40/2d/chef-a-domicilio-de-take-a-chef-cocinando-en-republica-dominicana.jpg');"></div>
+                <div class="card-text">
+                    <h3>Chef a Domicilio</h3>
+                    <div class="info-text">Experiencia gourmet en tu hogar con nuestro equipo de chefs. Degustación exclusiva.</div>
+                </div>
+            </div>
+            <!-- card 3 -->
+            <div class="service-card" data-img-original="https://lh4.googleusercontent.com/proxy/2IDUA39Hd0YJstgb5t510zrIi0HBhWCoNMC6eWHMNCG4Nkn7k1sLp7X6utx-qKCA_D5q7cthWfk_YXaEWx3L885uzgaKQAg9zfkY6T0" data-img-hover="https://i0.wp.com/foodandwineespanol.com/wp-content/uploads/2020/02/cocina-escuela.webp?fit=2547%2C1440&ssl=1">
+                <div class="img-swap" style="background-image: url('https://lh4.googleusercontent.com/proxy/2IDUA39Hd0YJstgb5t510zrIi0HBhWCoNMC6eWHMNCG4Nkn7k1sLp7X6utx-qKCA_D5q7cthWfk_YXaEWx3L885uzgaKQAg9zfkY6T0');"></div>
+                <div class="card-text">
+                    <h3>Escuela de Cocina</h3>
+                    <div class="info-text">Clases presenciales y virtuales con técnicas internacionales. ¡Aprende con Karla!</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NOSOTROS: texto animado + galería con transición de 5 imágenes automática -->
+    <section id="nosotros" class="section">
+        <div class="banner-ad">
+            <i class="fas fa-heart"></i> Más de 15 años creando experiencias gastronómicas
+        </div>
+        <h2>Nosotros</h2>
+        <div class="about-container">
+            <div class="about-text">
+                <h3 style="color:#B87C3A;">Filosofía & Pasión</h3>
+                <p style="margin-top: 1rem; line-height:1.5;">En Karla Restaurant creemos que la comida es un arte que conecta personas. Nuestro equipo combina tradición familiar con innovación culinaria. Cada plato cuenta una historia, cada ingrediente es seleccionado con amor. <br><br> <strong>Misión:</strong> Ofrecer una experiencia sensorial única, resaltando los sabores auténticos con un toque contemporáneo. <br><br> ¡Te invitamos a ser parte de nuestra familia!</p>
+            </div>
+            <div class="about-gallery" id="aboutGallery">
+                <!-- 5 imágenes con transición -->
+                <div class="about-slide about-active" style="background-image: url('https://www.byblos.com/wp-content/uploads/Restaurant-IL-Giardino_Hotel-Byblos_Saint-Tropez-%C2%A9Stephan-Julliard-7-1600x1000.jpg');"></div>
+                <div class="about-slide" style="background-image: url('https://assets.hrewards.com/assets/jpg.xlarge_SHR_Hamburg_restaurant_Stadthaus_8_0d111ed2f6.jpg?optimize');"></div>
+                <div class="about-slide" style="background-image: url('https://dynamic-media-cdn.tripadvisor.com/media/photo-o/27/9f/45/b8/restaurant.jpg?w=900&h=500&s=1');"></div>
+                <div class="about-slide" style="background-image: url('https://images.squarespace-cdn.com/content/v1/570a72d222482e7442eda206/6f3b5a32-cd75-4e09-abff-18a0257db569/annette-dining-room-hero.jpg');"></div>
+                <div class="about-slide" style="background-image: url('https://assets.hrewards.com/assets/jpg.xxlarge_SHR_Hamburg_restaurant_Stadthaus_18_8e14ca97d4.jpg?optimize');"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROYECTOS: efecto ALFA en imágenes (opacidad base 0.75 y hover 1) -->
+    <section id="proyectos" class="section">
+        <div class="banner-ad">
+            <i class="fas fa-camera-retro"></i> Descubre nuestros proyectos estelares
+        </div>
+        <h2>Proyectos Destacados</h2>
+        <div class="projects-grid">
+            <div class="project-item" style="background-image: url('https://resources.diariolibre.com/images/binrepository/terraza_14667139_20200828190140-focus-0-0-608-342.jpg'); background-size: cover;">
+                <div class="project-caption">Restaurante Terraza Jardín</div>
+            </div>
+            <div class="project-item" style="background-image: url('https://e01-expansion.uecdn.es/assets/multimedia/imagenes/2019/05/23/15586173259655.jpg'); background-size: cover;">
+                <div class="project-caption">Food Truck Karla Móvil</div>
+            </div>
+            <div class="project-item" style="background-image: url('https://picsum.photos/id/163/400/300'); background-size: cover;">
+                <div class="project-caption">Cena Maridaje 2025</div>
+            </div>
+            <div class="project-item" style="background-image: url('https://www.recetasnestlecam.com/sites/default/files/2023-08/mesa-platos-variedad-cocina-fusion.jpg'); background-size: cover;">
+                <div class="project-caption">Nuevo concepto Fusión</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTO: mapa con cambio satélite/relieve al hacer clic en el mapa -->
+    <section id="contacto" class="section">
+        <div class="banner-ad">
+            <i class="fas fa-map-marker-alt"></i> Visítanos o contáctanos para reservas
+        </div>
+        <h2>Ubicación y Contacto</h2>
+        <div class="map-container" id="mapContainer">
+            <iframe id="dynamicMap" src="https://maps.google.com/maps?q=Restaurante%20Karla%20Ciudad%20de%20M%C3%A9xico&t=m&z=14&output=embed"></iframe>
+        </div>
+        <div class="map-buttons">
+            <button class="map-btn" data-maptype="satellite">🛰️ Vista Satélite</button>
+            <button class="map-btn" data-maptype="terrain">🗻 Vista Relieve</button>
+        </div>
+        <div style="margin-top: 2rem; text-align: center; background:#FEF0DF; padding:1rem; border-radius: 36px;">
+            <p><i class="fas fa-phone-alt"></i> Tel: +52 55 1234 5678</p>
+            <p><i class="fas fa-envelope"></i> contacto@karlarestaurant.com</p>
+            <p><i class="fas fa-clock"></i> Lun-Dom: 1pm - 11pm</p>
+        </div>
+        <p style="margin-top: 1rem; font-size:0.9rem; text-align:center;"><i class="fas fa-mouse-pointer"></i> Haz clic en el mapa para cambiar entre Satélite y Relieve.</p>
+    </section>
+</main>
+
+<footer>
+    <p>© 2026 Karla Restaurant - Sabor y tradición. Todos los derechos reservados. | Diseño con efectos y animaciones.</p>
+</footer>
+
+<script>
+    // ---------- 1. Navegación entre páginas ----------
+    const sections = document.querySelectorAll('.section');
+    const navLinks = document.querySelectorAll('.nav-links li a');
+
+    function showPage(pageId) {
+        sections.forEach(section => {
+            section.classList.remove('active-section');
+            if(section.id === pageId) {
+                section.classList.add('active-section');
+            }
+        });
+    }
+
+    navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const page = link.getAttribute('data-page');
+            showPage(page);
+        });
+    });
+
+    // ---------- 2. SERVICIOS: efecto hover SUSTITUCIÓN IMAGEN + AL PRESIONAR MOUSE texto informativo ----------
+    const serviceCards = document.querySelectorAll('.service-card');
+    serviceCards.forEach(card => {
+        const imgDiv = card.querySelector('.img-swap');
+        const originalImg = card.getAttribute('data-img-original');
+        const hoverImg = card.getAttribute('data-img-hover');
+        
+        // Efecto hover: cambia imagen
+        card.addEventListener('mouseenter', () => {
+            if(imgDiv && hoverImg) imgDiv.style.backgroundImage = `url('${hoverImg}')`;
+        });
+        card.addEventListener('mouseleave', () => {
+            if(imgDiv && originalImg) imgDiv.style.backgroundImage = `url('${originalImg}')`;
+        });
+        
+        // Al presionar mouse (click) desplegar texto informativo
+        card.addEventListener('click', (e) => {
+            // Alterna la clase active-info para mostrar/ocultar texto interno
+            card.classList.toggle('active-info');
+        });
+    });
+
+    // ---------- 3. NOSOTROS: texto animado (CSS ya) + transición de 5 imágenes automática (cada 3 segundos) ----------
+    const aboutSlides = document.querySelectorAll('.about-slide');
+    let currentAboutSlide = 0;
+    function nextAboutSlide() {
+        aboutSlides[currentAboutSlide].classList.remove('about-active');
+        currentAboutSlide = (currentAboutSlide + 1) % aboutSlides.length;
+        aboutSlides[currentAboutSlide].classList.add('about-active');
+    }
+    setInterval(nextAboutSlide, 3000); // transición de 5 imágenes en bucle
+
+    // ---------- 4. PROYECTOS: ya hecho con CSS alpha (opacity) y hover opacidad 1 ----------
+    // adicionalmente se añade efecto interactivo sutil (ya está en CSS)
+
+    // ---------- 5. CONTACTO: Al presionar el Mouse en el mapa visualizar 2 tipos (satélite y relieve) ----------
+    // Creamos función para cambiar el mapa. Por defecto "m" (mapa normal), pero solicitan satélite y relieve.
+    const mapFrame = document.getElementById('dynamicMap');
+    // Coordenadas de ejemplo (zona centro, puedes cambiarla a una ciudad real)
+    const baseMapUrl = "https://maps.google.com/maps?q=Restaurante+Karla+Ciudad+de+M%C3%A9xico&z=15&output=embed&t=";
+    
+    function updateMapType(type) {
+        if(type === 'satellite') {
+            mapFrame.src = baseMapUrl + "k";
+        } else if(type === 'terrain') {
+            mapFrame.src = baseMapUrl + "p";
+        } else {
+            mapFrame.src = baseMapUrl + "m";
+        }
+    }
+    
+    // Agregar evento: al hacer clic en el mapa (el contenedor) alternar entre satélite y relieve?
+    // Según requerimiento: "Al presionar el Mouse en el mapa debe visualizarse los 2 tipos de mapas (Satélite y Relieve)"
+    // Vamos a hacer que cada clic sobre el mapa alterne entre satélite y relieve.
+    let mapTypeState = 'satellite'; // empezar con satélite o de base el relieve? mostramos satélite primer clic
+    const mapContainer = document.getElementById('mapContainer');
+    // Para que la primera vez se muestre normal? pero presionar mouse en mapa, mostramos 2 tipos. 
+    // Implementación: cuando el usuario haga clic dentro del contenedor del mapa, cambiará entre satélite y relieve.
+    mapContainer.addEventListener('click', (e) => {
+        // evita que el botón también dispare doble pero no hay problema.
+        if(mapTypeState === 'satellite') {
+            updateMapType('terrain');
+            mapTypeState = 'terrain';
+        } else {
+            updateMapType('satellite');
+            mapTypeState = 'satellite';
+        }
+    });
+    // También podemos colocar los botones para complementar, pero el requerimiento señala principal: al presionar el mouse en el mapa
+    // Sin embargo añadimos los botones extras como interfaz amigable
+    const satBtn = document.querySelector('.map-btn[data-maptype="satellite"]');
+    const terrBtn = document.querySelector('.map-btn[data-maptype="terrain"]');
+    if(satBtn) {
+        satBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            updateMapType('satellite');
+            mapTypeState = 'satellite';
+        });
+    }
+    if(terrBtn) {
+        terrBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            updateMapType('terrain');
+            mapTypeState = 'terrain';
+        });
+    }
+    // Inicializar mapa normal clásico pero con relieve inicial?
+    updateMapType('satellite'); // arranca con satélite para mostrar efecto
+
+    // ---------- 6. Incluir todos los tipos de animación (Slide, fade, transiciones, hover, alpha, sustitución, texto animado) ----------
+    // Todo ya se encuentra aplicado en CSS y JS según especificación.
+
+    // Opcional: Reiniciar animación slide si se requiere, todo activo.
+    // Verificamos tamaño full, banner ya visible. Publicación link y carpeta comprimida.
+    console.log("Karla Restaurant - Todos los efectos aplicados correctamente");
+
+    // Efecto extra: para que el botón de servicios despliegue texto, y también removemos conflicto.
+</script>
+</body>
+</html>
